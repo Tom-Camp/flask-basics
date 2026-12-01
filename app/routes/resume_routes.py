@@ -81,18 +81,18 @@ def process_resume():
             return redirect(request.url)
 
         if not allowed_file(file.filename):
-            flash("Invalid file type", "error")
+            flash(f"Invalid file type: {Path(file.filename).suffix}", "error")
             return redirect(request.url)
 
         filename = secure_filename(file.filename)
-        file.save(current_app.config["UPLOAD_FOLDER"] / filename)
-        file.seek(0)
         read_file = file.read()
         file_text = extract_text(filename=filename, data=read_file)
         parsed_resume: ResumeData | str = current_app.ensure_sync(parse_resume_text)(
             file_text
         )
         if isinstance(parsed_resume, ResumeData):
+            file.seek(0)
+            file.save(current_app.config["UPLOAD_FOLDER"] / filename)
             new_resume = Resume(
                 user_id=current_user.id,
                 filename=filename,
