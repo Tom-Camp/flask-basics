@@ -21,8 +21,11 @@ There are no passwords stored anywhere in this app.
    ```
    GOOGLE_CLIENT_ID=....apps.googleusercontent.com
    GOOGLE_CLIENT_SECRET=...
+   GOOGLE_REDIRECT_URI=http://127.0.0.1:5000/auth/google/callback
    ```
 
+   `GOOGLE_REDIRECT_URI` must be the exact callback URL registered with Google. The app uses this configured URL
+   instead of building one from the incoming request's `Host` header.
 4. `uv run flask db upgrade` (creates the `users` table) and `uv run flask run`.
 
 `GOOGLE_API_KEY` is a different credential (for calling Google APIs like Maps) and is **not** used for sign-in.

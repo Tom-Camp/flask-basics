@@ -58,12 +58,16 @@ def login_google():
     """Start the OAuth flow: redirect the browser to Google's consent screen."""
     if not _google_configured():
         abort(503, "Google sign-in is not configured (set GOOGLE_CLIENT_ID).")
+    redirect_uri = current_app.config["GOOGLE_REDIRECT_URI"]
+    if not redirect_uri:
+        abort(
+            503, "Google sign-in callback is not configured (set GOOGLE_REDIRECT_URI)."
+        )
 
     next_url = request.args.get("next")
     session[NEXT_URL_KEY] = next_url if is_safe_redirect(next_url) else None
 
-    # Must exactly match an "Authorized redirect URI" on the Google client.
-    redirect_uri = url_for("auth.google_callback", _external=True)
+    # Use the configured origin instead of deriving it from the request Host.
     return oauth.google.authorize_redirect(redirect_uri)
 
 

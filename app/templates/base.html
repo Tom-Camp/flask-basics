@@ -13,7 +13,9 @@
         build (`npx tailwindcss -i input.css -o app/static/css/tailwind.css`)
         instead — see https://tailwindcss.com/docs/installation for details.
     -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"
+            integrity="sha384-igm5BeiBt36UU4gqwWS7imYmelpTsZlQ45FZf+XBn9MuJbn4nQr7yx1yFydocC/K"
+            crossorigin="anonymous"></script>
 
     <!-- Project-specific overrides that don't belong in Tailwind's utility classes -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">

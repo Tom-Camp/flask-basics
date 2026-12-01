@@ -24,6 +24,7 @@ class Config:
     # GOOGLE_API_KEY. See docs/authentication.md.
     GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
+    GOOGLE_REDIRECT_URI = os.environ.get("GOOGLE_REDIRECT_URI", "").strip()
 
     # This is a service-account key for Google APIs. It is intentionally kept
     # separate from the web OAuth credentials above.

@@ -18,6 +18,7 @@ GOOGLE_USERINFO = {
 def google_configured(app):
     app.config["GOOGLE_CLIENT_ID"] = "test-client-id"
     app.config["GOOGLE_CLIENT_SECRET"] = "test-client-secret"
+    app.config["GOOGLE_REDIRECT_URI"] = "http://127.0.0.1:5000/auth/google/callback"
 
 
 @pytest.fixture()
@@ -72,6 +73,29 @@ def test_login_google_stores_only_safe_next(client, monkeypatch, google_configur
     client.get("/login/google?next=https://evil.example")
     with client.session_transaction() as sess:
         assert sess["login_next"] is None
+
+
+def test_login_google_uses_configured_redirect_uri(
+    client, monkeypatch, google_configured
+):
+    received_uri = None
+
+    def authorize_redirect(uri):
+        nonlocal received_uri
+        received_uri = uri
+        return "redirecting", 302
+
+    monkeypatch.setattr(oauth.google, "authorize_redirect", authorize_redirect)
+
+    client.get("/login/google", headers={"Host": "attacker.example"})
+
+    assert received_uri == "http://127.0.0.1:5000/auth/google/callback"
+
+
+def test_login_google_503_without_redirect_uri(client, app, google_configured):
+    app.config["GOOGLE_REDIRECT_URI"] = ""
+
+    assert client.get("/login/google").status_code == 503
 
 
 def test_callback_creates_user_and_logs_in(client, db, fake_google):
