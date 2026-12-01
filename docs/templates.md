@@ -118,8 +118,8 @@ by routes in `app/main/routes.py` — for complete, working examples.
 
 ## Tailwind CSS — current setup and its limits
 
-Tailwind is loaded via `<script src="https://cdn.tailwindcss.com">` in
-`base.html`. This is the **Play CDN** build — it compiles all of Tailwind's
+Tailwind is loaded via the version-pinned Play CDN script in `base.html`,
+with Subresource Integrity (SRI) enabled. It compiles all of Tailwind's
 utility classes in the browser, on every page load, using JavaScript.
 
 This is fine for this project's current size, but it's explicitly **not**
