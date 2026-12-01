@@ -1,4 +1,5 @@
-"""Pydantic models for the jsonresume schema.
+"""
+Pydantic models for the jsonresume schema.
 
 These are used as the Pydantic AI response type and as the data contract
 throughout the application. All fields are nullable so the AI can produce

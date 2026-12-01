@@ -18,7 +18,7 @@ bp = Blueprint("user", __name__, url_prefix="/user")
 
 @bp.route("/")
 @login_required
-def user_page():
+def user_page() -> str:
     resume_data = dbase.session.execute(
         dbase.select(Resume).filter_by(user_id=current_user.id)
     ).scalar_one_or_none()

@@ -193,7 +193,7 @@ def get_lcats(resume_id: int):
     # Reassign rather than mutate so SQLAlchemy sees the JSON change.
     current_user.lcat_results = {
         **(current_user.lcat_results or {}),
-        catalog: list(lcats),
+        catalog: lcats,
     }
     dbase.session.commit()
     flash(f"Found {len(lcats)} LCATs in the {catalog} catalog.", "success")

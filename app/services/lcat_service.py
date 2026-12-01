@@ -18,7 +18,7 @@ def derive_lcats(
     resume: ResumeData, catalog: str = lcat_calc.DEFAULT_CATALOG
 ) -> dict[str, list[str]]:
     """
-    Map a resume onto the lcat_calc input types and return {lcat name: supporting jobs}.
+    Map a résumé onto the lcat_calc input types and return {lcat name: supporting jobs}.
     :raises KeyError: if the catalog does not exist
     """
     index = get_catalogs().index(catalog)
