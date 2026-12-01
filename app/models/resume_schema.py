@@ -2,7 +2,7 @@
 Pydantic models for the jsonresume schema.
 
 These are used as the Pydantic AI response type and as the data contract
-throughout the application. All fields are nullable so the AI can produce
+throughout the application. Most fields are optional so the AI can produce
 a partial result when information is absent from the source document.
 
 Schema reference: https://github.com/jsonresume/resume-schema/blob/master/schema.json
@@ -74,7 +74,7 @@ class Profile(BaseModel):
 
 
 class Basics(BaseModel):
-    name: str | None = None
+    name: str
     label: str | None = None
     image: str | None = None
     email: str | None = None
@@ -86,8 +86,8 @@ class Basics(BaseModel):
 
 
 class WorkExperience(BaseModel):
-    employer_name: str | None = None
-    position: str | None = None
+    employer_name: str
+    position: str
     url: str | None = None
     start_date: FlexDate = None
     end_date: FlexDate = None
@@ -180,8 +180,8 @@ class ResumeData(BaseModel):
     Used as the Pydantic AI result type and as the application data contract.
     """
 
-    basics: Basics | None = None
-    work: list[WorkExperience] = []
+    basics: Basics
+    work: list[WorkExperience]
     volunteer: list[VolunteerExperience] = []
     education: list[Education] = []
     awards: list[Award] = []
