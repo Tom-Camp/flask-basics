@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from app.utils.helpers import BASE_DIR, load_json
+from app.utils.helpers import BASE_DIR, load_file
 
 
 class Config:
@@ -15,6 +15,10 @@ class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev")
     FLASK_APP = os.environ.get("FLASK_APP", "app")
     FLASK_DEBUG = os.environ.get("FLASK_DEBUG", False)
+    UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER", "uploads")
+    # Directory of extra LCAT catalogs (one subfolder each); blank means only the bundled one.
+    LCAT_CATALOGS_DIR = os.environ.get("LCAT_CATALOGS_DIR", "").strip()
+
     # OAuth 2.0 "Web application" client credentials from Google Cloud
     # Console (APIs & Services -> Credentials). Sign-in uses these, not
     # GOOGLE_API_KEY. See docs/authentication.md.
@@ -28,7 +32,7 @@ class Config:
         or BASE_DIR / "GOOGLE_APPLICATION_CREDENTIALS.json"
     )
     GOOGLE_APPLICATION_CREDENTIALS = (
-        load_json(_credentials_path) if _credentials_path.is_file() else {}
+        load_file(_credentials_path) if _credentials_path.is_file() else {}
     )
 
 

@@ -49,6 +49,15 @@ Every command in this repo is prefixed with `uv run` instead of activating a vir
 the project's `.venv` automatically. See [uv's docs](https://docs.astral.sh/uv/) if this is new
 to you.
 
+### Resume uploads
+
+PDF and DOCX uploads must contain a name and at least one work experience with
+an employer and position. The parser rejects missing or placeholder job details,
+and each employer and position must appear in the extracted text. Documents with
+unreadable text or formatting that prevents an exact match may need to be corrected
+before upload. These checks reduce fabricated entries but cannot guarantee that
+the AI interpreted the document correctly.
+
 ### Useful commands
 
 ```bash
